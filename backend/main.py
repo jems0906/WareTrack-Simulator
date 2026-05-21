@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 
 from .routes import router
 from .database import seed_default_users
 app = FastAPI()
+
+FRONTEND_PUBLIC_DIR = Path(__file__).resolve().parents[1] / "frontend" / "public"
 
 app.add_middleware(
     CORSMiddleware,
@@ -15,6 +19,7 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.mount("/ui", StaticFiles(directory=str(FRONTEND_PUBLIC_DIR), html=True), name="ui")
 
 
 @app.on_event("startup")

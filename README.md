@@ -45,6 +45,14 @@ This project is a small warehouse management system (WMS) simulation web app. It
    - Start a static web server from `frontend/public`
    - Example: `python -m http.server 5500`
    - Open: `http://localhost:5500`
+   - Optional integrated mode: open `http://localhost:8002/ui` (served by FastAPI)
+
+## Deploy to Render
+1. Push this repository to GitHub.
+2. In Render, create a new Blueprint and select this repo.
+3. Render will detect `render.yaml` and provision one Python web service.
+4. After deploy, open `<your-render-url>/ui` for the frontend.
+5. API endpoints are available at `<your-render-url>/...`.
 
 ## API Endpoints
 - `POST /auth/login` - Login and obtain bearer token

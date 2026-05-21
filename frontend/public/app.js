@@ -1,4 +1,5 @@
-const API_BASE = "http://localhost:8002";
+const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_BASE = isLocalHost ? "http://localhost:8002" : window.location.origin;
 
 const messageEl = document.getElementById("message");
 const inventoryBody = document.querySelector("#inventoryTable tbody");
