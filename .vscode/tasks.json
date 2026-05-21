@@ -1,0 +1,57 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Frontend Static Server",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"http.server",
+				"5500",
+				"--directory",
+				"frontend/public"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run Backend API",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"uvicorn",
+				"backend.main:app",
+				"--reload",
+				"--host",
+				"0.0.0.0",
+				"--port",
+				"8002"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run WMS E2E Test",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"backend/test_wms.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Run WMS App Stack",
+			"dependsOn": [
+				"Run Backend API",
+				"Run Frontend Static Server"
+			],
+			"dependsOrder": "parallel"
+		}
+	]
+}
